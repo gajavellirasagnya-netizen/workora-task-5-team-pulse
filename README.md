@@ -2,7 +2,9 @@
 
 A live team board: everyone sets Available, Busy or Away with a short note, and every open screen updates at once through Server-Sent Events.
 
-**Live app:** PASTE YOUR RENDER LINK HERE
+**Live app:** https://workora-task-5-team-pulse-1.onrender.com
+
+**GitHub Repository:** https://github.com/gajavellirasagnya-netizen/workora-task-5-team-pulse
 
 **Built for:** Workora Full Stack Development, Task 5 (Team Availability Tracker)
 
@@ -10,35 +12,36 @@ A live team board: everyone sets Available, Busy or Away with a short note, and 
 
 ## What it does
 
-- Set your status and a note of up to 80 characters
-- Every open screen updates within a second, with no reload (Server-Sent Events)
-- Reconnects by itself and catches up after a dropped connection
-- Counts by status and team, and filters by status and team
-- Clear badges that say the status in words as well as colour
+- Set your status and a note of up to 80 characters.
+- Every open screen updates within a second, with no reload (Server-Sent Events).
+- Reconnects automatically and catches up after a dropped connection.
+- Counts by status and team, and filters by status and team.
+- Clear badges that show the status in words as well as colour.
 
 ## Start it on your computer
 
 1. Install Node.js 22 or newer.
 2. In this folder, run `npm install`.
 3. Run `npm run dev` and open http://localhost:3000.
-4. To put every status back as it was, stop the server and run `npm run reset`.
+4. To reset every status, stop the server and run `npm run reset`.
 
 ## API
 
 | Method | Address | What it does |
 |---|---|---|
-| GET | /api/members?status=&team= | The team, A to Z, optionally filtered. 400 for an unknown value |
-| PATCH | /api/members/:id/status | Changes `{ status, note }`. Answers 200, 400 or 404 |
-| GET | /api/summary | Counts by status and by team |
-| GET | /api/events | A Server-Sent Events stream: `event: status` for every change |
+| GET | /api/members?status=&team= | The team, A to Z, optionally filtered. |
+| PATCH | /api/members/:id/status | Changes `{ status, note }`. |
+| GET | /api/summary | Counts by status and by team. |
+| GET | /api/events | A Server-Sent Events stream for every change. |
 
-Every error comes back as JSON: `{ "error": "what went wrong" }`.
+Every error comes back as JSON.
 
 ## How I checked it
 
-- `npm run check` runs check-api.mjs against the running server (add a URL to test the live app).
-- WRITE ONE OR TWO LINES ON WHAT ELSE YOU TESTED BY HAND.
+- Ran `npm run check` successfully: 14 out of 14 checks passed.
+- Tested the live Render API: 14 out of 14 checks passed.
+- Tested status changes in two browser windows and confirmed that updates appeared automatically.
 
 ## What this project taught me
 
-WRITE TWO OR THREE SENTENCES IN YOUR OWN WORDS: WHAT WAS NEW, WHAT WAS HARD, WHAT YOU WOULD DO NEXT.
+I learned how to build a team availability tracker using Node.js and Express. I learned how to update and save team member statuses using API requests and how Server-Sent Events help update multiple screens in real time. Testing and deploying the application on Render helped me understand the full-stack development process.
